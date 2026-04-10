@@ -1,0 +1,1 @@
+wsg: gunicorn project_deployee.wsgi
