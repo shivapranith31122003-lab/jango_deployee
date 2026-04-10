@@ -15,7 +15,7 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-TEMPLATES_DIR = BASE_DIR.parent / 'templates'
+TEMPLATES_DIR = BASE_DIR/'templates'
 
 
 
@@ -86,8 +86,9 @@ DATABASES = {
 
 import os
 
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
 if os.environ.get("RENDER"):
-    # Production (Render + aiven)
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
@@ -99,7 +100,6 @@ if os.environ.get("RENDER"):
         }
     }
 else:
-    # Local development 
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",

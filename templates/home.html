@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="2">
+        <tr>
+            <th>Employee_id</th>
+            <th>Employee_name</th>
+            <th>Employee_salary</th>
+
+        </tr>
+        {% for x in data %}
+        <tr>
+            <td>{{x.emp_id}}</td>
+            <td>{{x.emp_name}}</td>
+            <td>{{x.emp_salary}}</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+    <hr>
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+    <input type="submit" value="submit">
+    </form>
+</body>
+</html>
